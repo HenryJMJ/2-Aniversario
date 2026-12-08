@@ -1383,6 +1383,236 @@ section {
   flex-wrap: wrap;
 }
 
+/* Open When Capsule */
+.open-when-card {
+  padding: 1.5rem 1.35rem;
+  text-align: center;
+}
+
+.open-when-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-bottom: 1.2rem;
+}
+
+.ow-pill {
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--soft);
+  border-radius: 999px;
+  padding: 0.52rem 0.95rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.ow-pill:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.ow-pill.is-selected {
+  background: linear-gradient(135deg, var(--accent), var(--gold));
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 8px 20px -8px var(--glow);
+}
+
+.ow-message-box {
+  padding: 1.35rem 1.15rem;
+  border-radius: 18px;
+  background: var(--gold-soft);
+  border: 1px solid rgba(244, 205, 138, 0.28);
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-size: 1.12rem;
+  line-height: 1.65;
+  color: var(--ink);
+  min-height: 92px;
+  display: grid;
+  place-items: center;
+  transition: opacity 0.25s ease;
+}
+
+/* Hold-to-Hug Heart Sensor */
+.hug-card {
+  padding: 2rem 1.4rem;
+  text-align: center;
+}
+
+.hug-pad {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  margin: 1rem auto;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.hug-ring-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.hug-ring-bg {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 5;
+}
+
+.hug-ring-fill {
+  fill: none;
+  stroke: url(#hugGrad);
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  stroke-dasharray: 352;
+  stroke-dashoffset: 352;
+  transition: stroke-dashoffset 0.06s linear;
+}
+
+.hug-btn {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: radial-gradient(circle at 32% 28%, var(--accent-2), var(--accent) 70%);
+  color: #fff;
+  font-size: 2.2rem;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  touch-action: none;
+  box-shadow: 0 12px 30px -6px var(--glow);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+}
+
+.hug-btn.holding {
+  transform: scale(0.92);
+  box-shadow: 0 0 42px var(--glow);
+}
+
+.hug-btn.done {
+  background: radial-gradient(circle at 32% 28%, #F4CD8A, var(--accent) 80%);
+  transform: scale(1.06);
+}
+
+.hug-status {
+  font-size: 0.92rem;
+  color: var(--soft);
+  margin: 0.5rem 0 0;
+  min-height: 1.5em;
+}
+
+.hug-status strong {
+  color: var(--gold);
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-size: 1.05rem;
+}
+
+/* Interactive Promise Question */
+.promise-card {
+  padding: 2.2rem 1.4rem;
+  text-align: center;
+}
+
+.promise-question {
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.35rem, 4.8vw, 1.8rem);
+  line-height: 1.3;
+  margin: 0.4rem auto 1.4rem;
+  max-width: 24ch;
+}
+
+.promise-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  min-height: 60px;
+}
+
+.btn-yes {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.95rem 1.85rem;
+  min-height: 50px;
+  background: linear-gradient(135deg, var(--accent), var(--gold));
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 12px 28px -8px var(--glow);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn-yes:hover { transform: scale(1.05); }
+
+.btn-no {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--soft);
+  border-radius: 999px;
+  padding: 0.85rem 1.35rem;
+  min-height: 46px;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.2s ease, border-color 0.2s ease;
+}
+
+.promise-sealed {
+  display: none;
+  margin-top: 1.2rem;
+  padding: 1rem 1.2rem;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--gold-soft), rgba(255, 158, 157, 0.16));
+  border: 1px solid rgba(244, 205, 138, 0.42);
+  color: var(--gold);
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-size: 1.08rem;
+}
+
+.promise-sealed.show {
+  display: block;
+  animation: heroEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.btn-keepsake {
+  margin-top: 0.9rem;
+  border: 1px solid rgba(244, 205, 138, 0.45);
+  background: var(--gold-soft);
+  color: var(--gold);
+  border-radius: 999px;
+  padding: 0.85rem 1.55rem;
+  min-height: 48px;
+  font-weight: 600;
+  font-size: 0.94rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.btn-keepsake:hover {
+  transform: translateY(-2px);
+  background: rgba(244, 205, 138, 0.24);
+}
+
 /* Finale CTA Section */
 .end-card {
   padding: 2.8rem 1.5rem;
@@ -1791,6 +2021,68 @@ footer {
 
   <div class="divider" aria-hidden="true">✦</div>
 
+  <!-- Cápsula "Abre cuando..." -->
+  <section class="reveal" aria-label="Mensajitos para todo el año">
+    <div class="section-head">
+      <span class="section-kicker">Para cualquier momento</span>
+      <h2>Abre un mensajito cuando...</h2>
+    </div>
+
+    <div class="glass-panel open-when-card">
+      <div class="open-when-pills" id="open-when-pills"></div>
+      <div class="ow-message-box" id="ow-message">
+        Elige un momento de arriba para leer lo que guardé para ti ♡
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true">✦</div>
+
+  <!-- Sensor táctil de abrazo -->
+  <section class="reveal" aria-label="Enviar abrazo">
+    <div class="section-head">
+      <span class="section-kicker">Conexión directa</span>
+      <h2>Cargar un abrazo</h2>
+      <p class="section-lead">Mantén presionado el corazón hasta llenarlo al 100%</p>
+    </div>
+
+    <div class="glass-panel hug-card">
+      <div class="hug-pad">
+        <svg class="hug-ring-svg" viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <linearGradient id="hugGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FF9E9D"></stop>
+              <stop offset="100%" stop-color="#F4CD8A"></stop>
+            </linearGradient>
+          </defs>
+          <circle class="hug-ring-bg" cx="60" cy="60" r="56"></circle>
+          <circle class="hug-ring-fill" id="hug-ring-fill" cx="60" cy="60" r="56"></circle>
+        </svg>
+        <button class="hug-btn" id="hug-btn" type="button" aria-label="Mantén presionado para cargar un abrazo">♡</button>
+      </div>
+      <p class="hug-status" id="hug-status">Mantén presionado el corazón...</p>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true">✦</div>
+
+  <!-- La Promesa Final -->
+  <section class="reveal" aria-label="Pregunta especial">
+    <div class="glass-panel promise-card">
+      <span class="section-kicker">Una última pregunta</span>
+      <h2 class="promise-question">¿Me dejas seguir eligiéndote todos los días?</h2>
+      <div class="promise-buttons" id="promise-buttons">
+        <button class="btn-yes" id="promise-yes" type="button">¡Sí, mil veces sí! ♡</button>
+        <button class="btn-no" id="promise-no" type="button">Déjame pensarlo...</button>
+      </div>
+      <div class="promise-sealed" id="promise-sealed">
+        ✦ Promesa sellada · 08 · XII · 2026 · Para toda la vida juntos ♡
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true">✦</div>
+
   <section class="reveal" aria-label="Celebración final">
     <div class="glass-panel end-card tilt-card">
       <span class="section-kicker">Nuestro futuro</span>
@@ -1805,6 +2097,9 @@ footer {
           Fuegos artificiales 🎆
         </button>
       </div>
+      <button class="btn-keepsake" id="keepsake-btn" type="button">
+        <span>Guardar recuerdo de este día 📸</span>
+      </button>
       <div class="love-stats">
         Corazones enviados hoy: <strong id="heart-count">0</strong>
       </div>
@@ -2791,6 +3086,7 @@ footer {
   });
 
   fireworksBtn.addEventListener('click', () => {
+    unlockAudioSync();
     for (let i = 0; i < 3; i++) {
       setTimeout(() => {
         const fx = sw * (0.24 + Math.random() * 0.52);
@@ -2800,6 +3096,324 @@ footer {
       }, i * 280);
     }
     addHeartCount(44);
+  });
+
+  // --- Cápsula "Abre un mensajito cuando..." ---
+  const openWhenItems = [
+    {
+      label: 'Cuando me extrañes',
+      msg: 'Cierra los ojos, recuerda mi abrazo y piensa que siempre estoy a un latido y a un mensaje de distancia.'
+    },
+    {
+      label: 'Cuando estés cansada',
+      msg: 'Recuerda lo orgulloso que estoy de ti, de tu fuerza y de tu forma tan bonita de soñar en grande.'
+    },
+    {
+      label: 'Cuando quieras reír',
+      msg: 'Piensa en nuestras risas tontas y en lo bien que nos queda ser mejores amigos además de novios.'
+    },
+    {
+      label: 'Cuando necesites calma',
+      msg: 'Aquí tienes tu lugar seguro, tus brazos favoritos y la paz a la que siempre puedes volver.'
+    },
+    {
+      label: 'Cuando dudes cuánto te amo',
+      msg: 'Vuelve a mirar estos 730 días y recuerda que hoy, como el primer día, te sigo eligiendo a ti.'
+    }
+  ];
+
+  const owPillsBox = document.getElementById('open-when-pills');
+  const owMessageBox = document.getElementById('ow-message');
+  openWhenItems.forEach((item, idx) => {
+    const pill = document.createElement('button');
+    pill.type = 'button';
+    pill.className = 'ow-pill';
+    pill.textContent = item.label;
+    pill.addEventListener('click', (e) => {
+      unlockAudioSync();
+      owPillsBox.querySelectorAll('.ow-pill').forEach((p) => p.classList.remove('is-selected'));
+      pill.classList.add('is-selected');
+      owMessageBox.style.opacity = '0';
+      setTimeout(() => {
+        owMessageBox.textContent = `“${item.msg}” ♡`;
+        owMessageBox.style.opacity = '1';
+      }, 150);
+      playChime(523.25 + idx * 45, 0.06);
+      const r = pill.getBoundingClientRect();
+      spawnBurst(e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 2, 10);
+    });
+    owPillsBox.appendChild(pill);
+  });
+
+  // --- Sensor táctil de abrazo (Mantén presionado) ---
+  const hugBtn = document.getElementById('hug-btn');
+  const hugRing = document.getElementById('hug-ring-fill');
+  const hugStatus = document.getElementById('hug-status');
+  const HUG_CIRCUMFERENCE = 352;
+  let hugProgress = 0;
+  let hugHolding = false;
+  let hugCompleted = false;
+  let hugRaf = null;
+  let lastHugTick = 0;
+  let lastBeat = 0;
+
+  function updateHugVisual() {
+    const offset = HUG_CIRCUMFERENCE * (1 - hugProgress / 100);
+    hugRing.style.strokeDashoffset = offset.toFixed(1);
+  }
+
+  function stepHug(ts) {
+    if (!lastHugTick) lastHugTick = ts;
+    const dt = Math.min(60, ts - lastHugTick);
+    lastHugTick = ts;
+
+    if (hugHolding && !hugCompleted) {
+      hugProgress = Math.min(100, hugProgress + dt * 0.058);
+      hugStatus.textContent = `Cargando abrazo... ${Math.round(hugProgress)}%`;
+      if (ts - lastBeat > 380) {
+        lastBeat = ts;
+        playChime(220 + hugProgress * 2.5, 0.045);
+        if (navigator.vibrate) try { navigator.vibrate(18); } catch (_) {}
+      }
+      if (hugProgress >= 100) {
+        hugCompleted = true;
+        hugHolding = false;
+        hugBtn.classList.remove('holding');
+        hugBtn.classList.add('done');
+        hugBtn.textContent = '💖';
+        hugStatus.innerHTML = '<strong>¡Abrazo gigante enviado! Te amo más que ayer ♡</strong>';
+        const r = hugBtn.getBoundingClientRect();
+        spawnFireworkHeart(r.left + r.width / 2, Math.max(140, r.top));
+        spawnSkyShower(26);
+        addHeartCount(44);
+        playChord([523.25, 659.25, 783.99, 1046.5]);
+        if (navigator.vibrate) try { navigator.vibrate([40, 60, 80]); } catch (_) {}
+      }
+    } else if (!hugHolding && !hugCompleted && hugProgress > 0) {
+      hugProgress = Math.max(0, hugProgress - dt * 0.08);
+      if (hugProgress === 0) {
+        hugStatus.textContent = 'Mantén presionado el corazón...';
+      }
+    }
+
+    updateHugVisual();
+    if (hugHolding || (!hugCompleted && hugProgress > 0)) {
+      hugRaf = requestAnimationFrame(stepHug);
+    } else {
+      hugRaf = null;
+      lastHugTick = 0;
+    }
+  }
+
+  function startHug(e) {
+    if (e.cancelable) e.preventDefault();
+    unlockAudioSync();
+    if (hugCompleted) {
+      const r = hugBtn.getBoundingClientRect();
+      spawnBurst(r.left + r.width / 2, r.top + r.height / 2, 22);
+      playChord([523.25, 659.25, 783.99]);
+      return;
+    }
+    hugHolding = true;
+    hugBtn.classList.add('holding');
+    lastHugTick = 0;
+    if (!hugRaf) hugRaf = requestAnimationFrame(stepHug);
+  }
+
+  function endHug() {
+    hugHolding = false;
+    hugBtn.classList.remove('holding');
+  }
+
+  hugBtn.addEventListener('pointerdown', startHug);
+  hugBtn.addEventListener('pointerup', endHug);
+  hugBtn.addEventListener('pointercancel', endHug);
+  hugBtn.addEventListener('pointerleave', endHug);
+  hugBtn.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
+
+  // --- La Promesa Final ---
+  const promiseYes = document.getElementById('promise-yes');
+  const promiseNo = document.getElementById('promise-no');
+  const promiseSealed = document.getElementById('promise-sealed');
+  const noTexts = [
+    '¿Segura? Mira esos 730 días 👀',
+    'Ni lo pienses mucho, di que sí ♡',
+    'Último aviso antes de apretarte esos cachetes 🤭',
+    '¡Bueno, sí quiero! ♡'
+  ];
+  let noSteps = 0;
+  let promiseAccepted = false;
+
+  function acceptPromise(originEl) {
+    if (promiseAccepted) {
+      const r = originEl.getBoundingClientRect();
+      spawnFireworkHeart(r.left + r.width / 2, Math.max(160, r.top - 60));
+      playChord([523.25, 659.25, 783.99, 1046.5]);
+      return;
+    }
+    promiseAccepted = true;
+    promiseSealed.classList.add('show');
+    promiseNo.style.display = 'none';
+    promiseYes.textContent = '¡Promesa sellada! ♡';
+    playChord([523.25, 659.25, 783.99, 1046.5]);
+    spawnSkyShower(32);
+    for (let i = 0; i < 3; i++) {
+      setTimeout(() => {
+        spawnFireworkHeart(sw * (0.25 + i * 0.25), sh * (0.25 + (i % 2) * 0.12));
+      }, i * 240);
+    }
+    addHeartCount(60);
+  }
+
+  promiseYes.addEventListener('click', () => {
+    unlockAudioSync();
+    acceptPromise(promiseYes);
+  });
+
+  promiseNo.addEventListener('click', () => {
+    unlockAudioSync();
+    if (noSteps >= noTexts.length - 1) {
+      acceptPromise(promiseNo);
+      return;
+    }
+    promiseNo.textContent = noTexts[noSteps];
+    noSteps++;
+    const dx = (Math.random() - 0.5) * 32;
+    const dy = (Math.random() - 0.5) * 14;
+    promiseNo.style.transform = `translate(${dx.toFixed(0)}px, ${dy.toFixed(0)}px)`;
+    promiseYes.style.transform = `scale(${(1 + noSteps * 0.06).toFixed(2)})`;
+    playChime(440 + noSteps * 55, 0.05);
+  });
+
+  // --- Guardar tarjeta de recuerdo (PNG 1080x1350 para iPhone / Fotos) ---
+  const keepsakeBtn = document.getElementById('keepsake-btn');
+
+  function drawKeepsakeCard() {
+    const c = document.createElement('canvas');
+    c.width = 1080;
+    c.height = 1350;
+    const ctx = c.getContext('2d');
+
+    // Fondo nocturno degradado
+    const bg = ctx.createLinearGradient(0, 0, 1080, 1350);
+    bg.addColorStop(0, '#1D183D');
+    bg.addColorStop(0.55, '#131026');
+    bg.addColorStop(1, '#261A3E');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, 1080, 1350);
+
+    // Auroras suaves
+    const a1 = ctx.createRadialGradient(220, 240, 20, 220, 240, 420);
+    a1.addColorStop(0, 'rgba(255, 158, 157, 0.24)');
+    a1.addColorStop(1, 'rgba(255, 158, 157, 0)');
+    ctx.fillStyle = a1;
+    ctx.fillRect(0, 0, 1080, 1350);
+
+    const a2 = ctx.createRadialGradient(840, 1060, 20, 840, 1060, 460);
+    a2.addColorStop(0, 'rgba(244, 205, 138, 0.2)');
+    a2.addColorStop(1, 'rgba(244, 205, 138, 0)');
+    ctx.fillStyle = a2;
+    ctx.fillRect(0, 0, 1080, 1350);
+
+    // Estrellas
+    for (let i = 0; i < 80; i++) {
+      ctx.fillStyle = `rgba(255, 230, 215, ${0.25 + (i % 5) * 0.14})`;
+      ctx.beginPath();
+      ctx.arc((i * 173) % 1080, (i * 251) % 1350, 1.2 + (i % 3), 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Marco dorado elegante
+    ctx.strokeStyle = 'rgba(244, 205, 138, 0.45)';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(56, 56, 968, 1238);
+    ctx.strokeStyle = 'rgba(255, 158, 157, 0.22)';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(76, 76, 928, 1198);
+
+    // Corazón superior
+    ctx.save();
+    ctx.translate(540, 210);
+    ctx.fillStyle = '#FF9E9D';
+    drawHeartPath(ctx, 76);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#CBB3D9';
+    ctx.font = '600 28px "DM Sans", sans-serif';
+    ctx.fillText('PARA MI NEGRITA CACHETONA', 540, 365);
+
+    // Nombre Yiseth
+    const nameGrad = ctx.createLinearGradient(320, 420, 760, 560);
+    nameGrad.addColorStop(0, '#FF9E9D');
+    nameGrad.addColorStop(0.5, '#FFBFA8');
+    nameGrad.addColorStop(1, '#F4CD8A');
+    ctx.fillStyle = nameGrad;
+    ctx.font = 'italic 600 165px Fraunces, Georgia, serif';
+    ctx.fillText('Yiseth', 540, 520);
+
+    ctx.fillStyle = '#FCEEE9';
+    ctx.font = '400 44px Fraunces, Georgia, serif';
+    ctx.fillText('Hoy cumplimos dos años juntos ♡', 540, 610);
+
+    // Número grande de días
+    ctx.fillStyle = '#F4CD8A';
+    ctx.font = '700 148px Fraunces, Georgia, serif';
+    ctx.fillText(totalDays.toLocaleString('es-CO'), 540, 815);
+
+    ctx.fillStyle = '#CBB3D9';
+    ctx.font = '500 32px "DM Sans", sans-serif';
+    ctx.fillText('DÍAS A TU LADO · 08 DIC 2024 – 2026', 540, 880);
+
+    // Línea separadora
+    ctx.strokeStyle = 'rgba(244, 205, 138, 0.35)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(340, 960);
+    ctx.lineTo(740, 960);
+    ctx.stroke();
+
+    ctx.fillStyle = '#FCEEE9';
+    ctx.font = 'italic 400 40px Fraunces, Georgia, serif';
+    ctx.fillText('“Yo te sigo eligiendo a ti.”', 540, 1055);
+
+    ctx.fillStyle = '#F4CD8A';
+    ctx.font = '600 26px "DM Sans", sans-serif';
+    ctx.fillText('✦  FELIZ 2° ANIVERSARIO · TE AMO  ✦', 540, 1185);
+
+    return c;
+  }
+
+  keepsakeBtn.addEventListener('click', () => {
+    unlockAudioSync();
+    const cardCanvas = drawKeepsakeCard();
+    playChord([523.25, 659.25, 783.99, 1046.5]);
+
+    cardCanvas.toBlob(async (blob) => {
+      if (!blob) return;
+      const fileName = 'Aniversario-Yiseth-2-Anos.png';
+      try {
+        const file = new File([blob], fileName, { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: 'Feliz 2° Aniversario, Yiseth ♡',
+            text: '730 días juntos ♡'
+          });
+          return;
+        }
+      } catch (_) {}
+
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }, 'image/png');
   });
 })();
 </script>
